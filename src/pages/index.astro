@@ -290,6 +290,9 @@ body{font-weight:300}
 .activity-lab h2,.inquiry h2,.inquiry .sub{margin-inline:0;text-align:left}
 .activity-list,.activity-profile{width:min(100%,850px);margin-inline:auto;text-align:left}
 .inquiry>.frontiers{width:min(100%,1050px);margin-inline:auto;text-align:left}
+.history-bridge{width:min(100%,850px);max-width:850px;margin-inline:auto;text-align:left}
+.history-bridge p{margin:0}
+.history-bridge p+p{margin-top:1em}
 </style>
 </head>
 <body>
@@ -320,7 +323,11 @@ body{font-weight:300}
         <div class="image-placeholder artwork-video static-artwork"><img src="/images/fabric/complexity.jpeg" alt="Interconnected global systems illustration" width="1600" height="900" decoding="async" loading="lazy"></div>
       </article>
     </div>
-    <p class="history-bridge">For eighty years, we have made extraordinary progress computing with bits. We have <strong class="stress">scaled</strong> computation along three axes: <span class="scaling-thread"><strong class="stress">algorithmically</strong>, through better ways of solving problems; <strong class="stress">vertically</strong>, through more powerful machines; and <strong class="stress">horizontally</strong>, through many machines working together as one system.</span> Now the nature of computation itself is changing in three directions.</p>
+    <div class="history-bridge">
+      <p>For eighty years, we have made extraordinary progress computing with bits. But something more fundamental is now changing: the nature of the workloads we run, the physical substrates we compute on, and the environments in which computation takes place.</p>
+      <p>Historically, we have <strong class="stress">scaled</strong> computation along three axes: <strong class="stress">algorithmically</strong>, through better ways of solving problems; <strong class="stress">vertically</strong>, through more powerful machines; and <strong class="stress">horizontally</strong>, through many machines working together as one system.</p>
+      <p>Having spent much of my career working on distributed and networked systems, I naturally find myself drawn to that third dimension. As computing itself evolves, what will it take to scale these new forms of computation beyond the individual node?</p>
+    </div>
   </div>
 </section>
 <section class="scene chapter-scene intelligence" id="intelligence" data-mode="2"><div class="chapter-pin"><div class="copy reveal"><p class="chapter">01 / Workloads</p><h2>Computing becomes <em>intelligent.</em></h2><p class="sub">Workloads are evolving from programmed logic toward learned, probabilistic, and agentic systems. <strong class="stress">Specialization</strong> allows us to distribute reasoning across different models and agents, opening up the possibility of emergent intelligence.</p><p class="sub grounding">Specialized AI agents are already collaborating on scientific and enterprise problems, but experiments reveal <strong class="stress">new failure modes</strong> when individual reasoning becomes collective.</p><p class="sub"><span class="scaling-thread">How do we move from individual reasoning to collective intelligence? Connected systems must share richer forms of state: <strong class="stress">meaning, knowledge, context, and intent.</strong></span></p><div class="chapter-links"><a href="/emergent-superintelligence/">THINK / Collective Intelligence <span class="link-arrow" aria-hidden="true"></span></a></div></div><div class="chapter-media"><div class="chapter-visual artwork-video"><video data-artwork src="/videos/fabric/collective.mp4" muted playsinline preload="metadata" aria-label="Collective intelligence illustration"></video></div><div class="chapter-reading">{reading.intelligence.articles.length > 0 && <div><p class="reading-label">From Coherent Cognition</p>{reading.intelligence.articles.map(item => <a href={item.url}>{item.title} <span class="link-arrow" aria-hidden="true"></span></a>)}</div>}{reading.intelligence.technical.length > 0 && <div><p class="reading-label">Related technical work</p>{reading.intelligence.technical.map(item => <a href={item.url}>{item.title} <span class="link-arrow" aria-hidden="true"></span><small>{item.credit}</small></a>)}</div>}</div></div></div></section>
