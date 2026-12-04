@@ -8,7 +8,7 @@ body.enchanted-v2 { margin: 0; background: #eee9de; color: #292824; font-family:
 .enchanted-v2 h1, .enchanted-v2 h2, .enchanted-v2 h3, .enchanted-v2 p, .enchanted-v2 figure { margin: 0; }
 .enchanted-v2 h1, .enchanted-v2 h2, .enchanted-v2 h3, .enchanted-v2 .wordmark, .enchanted-v2 .footer-brand { font-family: 'Iowan Old Style', 'Baskerville', 'Palatino Linotype', Georgia, serif; font-weight: 400; }
 .enchanted-v2 em { font-style: normal; font-weight: inherit; color: #766550; }
-.enchanted-v2 .eyebrow, .enchanted-v2 .pretitle, .enchanted-v2 figcaption, .enchanted-v2 .note-line, .enchanted-v2 .revisiting-type, .enchanted-v2 .activity-type, .enchanted-v2 .activity-row time, .enchanted-v2 .footer-bottom, .enchanted-v2 .world-number, .enchanted-v2 .worlds-rule { font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
+.enchanted-v2 .eyebrow, .enchanted-v2 .pretitle, .enchanted-v2 figcaption, .enchanted-v2 .note-line, .enchanted-v2 .revisiting-type, .enchanted-v2 .activity-type, .enchanted-v2 .activity-row time, .enchanted-v2 .footer-bottom, .enchanted-v2 .world-number, .enchanted-v2 .worlds-rule { font-size: .6875rem; letter-spacing: .13em; text-transform: uppercase; }
 .enchanted-v2 .eyebrow span { padding: 0 .45em; color: #947966; }
 .enchanted-v2 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .enchanted-v2 .text-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.5rem; width: fit-content; border-bottom: 1px solid currentColor; padding: .2rem 0 .65rem; text-decoration: none; font-size: .78rem; letter-spacing: .04em; }
@@ -67,9 +67,9 @@ body.enchanted-v2 { margin: 0; background: #eee9de; color: #292824; font-family:
 .enchanted-v2 .slider-tab[aria-selected='true'] { border-color: #2d2a25; color: #2d2a25; }
 .enchanted-v2 .slider-tab:hover { color: #9b5d3b; }
 .enchanted-v2 .slider-tools { display: flex; align-items: center; gap: 1.5rem; }
-.enchanted-v2 .slider-play { appearance: none; border: 0; border-bottom: 1px solid #9c8e7d; background: none; color: #766c60; cursor: pointer; font: inherit; padding: .45rem 0 .35rem; font-size: .68rem; letter-spacing: .11em; text-transform: uppercase; }
+.enchanted-v2 .slider-play { appearance: none; border: 0; border-bottom: 1px solid #9c8e7d; background: none; color: #766c60; cursor: pointer; font: inherit; padding: .45rem 0 .35rem; font-size: .6875rem; letter-spacing: .11em; text-transform: uppercase; }
 .enchanted-v2 .slider-play:hover { color: #9b5d3b; border-color: currentColor; }
-.enchanted-v2 .slider-counter { color: #766c60; font-size: .68rem; letter-spacing: .12em; }
+.enchanted-v2 .slider-counter { color: #766c60; font-size: .6875rem; letter-spacing: .12em; }
 
 /* Compact two-column edition of v1's atmospheric frontier chapters. */
 .enchanted-v2 .worlds { padding-top: clamp(5rem, 10vw, 11rem); background: #e7e0d3; }
@@ -157,7 +157,7 @@ body.enchanted-v2 { margin: 0; background: #eee9de; color: #292824; font-family:
 .enchanted-v2 .folio-back { display: inline-block; margin-bottom: clamp(4rem, 7vw, 7rem); color: #675f55; font-size: .76rem; text-decoration: none; border-bottom: 1px solid #a69a89; padding-bottom: .5rem; }
 .enchanted-v2 .folio-back:hover { color: #9b5d3b; }
 .enchanted-v2 .folio-title { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem 3rem; }
-.enchanted-v2 .folio-number { border-top: 1px solid #999082; padding-top: 1rem; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; color: #756a5d; }
+.enchanted-v2 .folio-number { border-top: 1px solid #999082; padding-top: 1rem; font-size: .6875rem; letter-spacing: .13em; text-transform: uppercase; color: #756a5d; }
 .enchanted-v2 .folio-title h1 { font-size: clamp(2.5rem, 4.8vw, 5.5rem); line-height: 1.06; letter-spacing: -.055em; }
 .enchanted-v2 .folio-title p { grid-column: 2; font-size: clamp(1.05rem, 1.4vw, 1.35rem); line-height: 1.55; color: #60584e; }
 .enchanted-v2 .folio-main-art { background: #292c29; }
@@ -194,15 +194,15 @@ body.enchanted-v2 { margin: 0; background: #eee9de; color: #292824; font-family:
   .enchanted-v2 .opening-copy .eyebrow, .enchanted-v2 .dropcap-copy, .enchanted-v2 .opening-art figcaption { display: none; }
   .enchanted-v2 .opening-title-wrap { padding: 0; }
   .enchanted-v2 .opening h1, .enchanted-v2 .opening h2 { font-size: clamp(1.95rem, 7vw, 2.75rem); }
-  .enchanted-v2 .hero-enter { align-self: flex-start; margin-top: .85rem; padding-bottom: .35rem; font-size: .65rem; }
+  .enchanted-v2 .hero-enter { align-self: flex-start; margin-top: .85rem; padding-bottom: .35rem; font-size: .6875rem; }
   .enchanted-v2 .hero-toolbar { flex-wrap: nowrap; gap: .5rem; padding: .65rem .9rem .8rem; }
   .enchanted-v2 .slider-navigation { min-width: 0; gap: .35rem; }
   .enchanted-v2 .slider-arrow { width: 1.85rem; height: 2rem; font-size: 1.25rem; }
   .enchanted-v2 .slider-tabs { gap: .35rem; }
-  .enchanted-v2 .slider-tab { padding-left: .1rem; padding-right: .1rem; font-size: .62rem; }
+  .enchanted-v2 .slider-tab { padding-left: .1rem; padding-right: .1rem; font-size: .6875rem; }
   .enchanted-v2 .slider-tools { flex: 0 0 auto; width: auto; gap: .55rem; }
-  .enchanted-v2 .slider-play { font-size: .59rem; letter-spacing: .08em; }
-  .enchanted-v2 .slider-counter { font-size: .59rem; letter-spacing: .08em; }
+  .enchanted-v2 .slider-play { font-size: .6875rem; letter-spacing: .08em; }
+  .enchanted-v2 .slider-counter { font-size: .6875rem; letter-spacing: .08em; }
   .enchanted-v2 .worlds-intro, .enchanted-v2 .world-map, .enchanted-v2 .section-heading, .enchanted-v2 .exploring-layout, .enchanted-v2 .revisiting, .enchanted-v2 .folio-title, .enchanted-v2 .folio-inquiry, .enchanted-v2 .folio-evidence { grid-template-columns: 1fr; }
   .enchanted-v2 .worlds-intro { padding-top: 5rem; }
   .enchanted-v2 .worlds-intro h2 { font-size: clamp(2.3rem, 8.1vw, 3.85rem); }
@@ -222,7 +222,7 @@ body.enchanted-v2 { margin: 0; background: #eee9de; color: #292824; font-family:
   .enchanted-v2 .footer-top { display: block; }
   .enchanted-v2 .footer-top p { margin-top: 1rem; }
   .enchanted-v2 .footer-links { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 4rem; }
-  .enchanted-v2 figcaption { font-size: .58rem; }
+  .enchanted-v2 figcaption { font-size: .6875rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -258,7 +258,7 @@ body.enchanted-v2 { margin: 0; background: #eee9de; color: #292824; font-family:
 .enchanted-v2 .footer-row-label {
   flex: 0 0 7rem;
   color: #ada99f;
-  font-size: .68rem;
+  font-size: .6875rem;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
