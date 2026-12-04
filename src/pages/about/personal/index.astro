@@ -7,7 +7,16 @@ import '../../../styles/personal-essay.css';
 import '../../../styles/pillar-v4.css';
 import '../../../styles/about-v4.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { existsSync } from 'node:fs';
+import photoList from '../../../data/about-photos.json';
 const artwork = base + '/images/about/arnold-council.png';
+// Drop files into public/images/about/ and they appear automatically on the next build.
+const portraitFile = 'images/about/portrait.jpg';
+const portrait = existsSync('public/' + portraitFile) ? base + '/' + portraitFile : null;
+// List travel photos in src/data/about-photos.json: { "file": "photos/kyoto.jpg", "place": "Kyoto", "year": "2019" }
+const photos = (photoList as { file: string; place: string; year?: string }[])
+  .filter((p) => existsSync('public/images/about/' + p.file))
+  .map((p) => ({ ...p, src: base + '/images/about/' + p.file }));
 const profileUrl = new URL(base + '/about/personal/', Astro.site).href;
 const homeUrl = new URL(base + '/', Astro.site).href;
 const profileData = {
@@ -25,7 +34,14 @@ const profileData = {
       'https://www.linkedin.com/in/vijoy',
       'https://vijoypandey.substack.com/',
       'https://www.twitter.com/vijoy',
+      'https://github.com/vijoypandey',
+      'https://dblp.org/pid/15/6580',
     ],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Kharagpur' },
+      { '@type': 'CollegeOrUniversity', name: 'University of California, Davis' },
+    ],
+    ...(portrait ? { image: new URL(portrait, Astro.site).href } : {}),
     worksFor: { '@type': 'Organization', name: 'Outshift by Cisco', url: 'https://outshift.cisco.com/' },
   },
 };
@@ -40,7 +56,14 @@ const profileData = {
     <link rel="canonical" href={profileUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(profileData)} />
     <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
-    <title>About Me  -  Vijoy Pandey</title>
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="About — Vijoy Pandey" />
+    <meta property="og:description" content="A childhood chatbot, a lifelong curiosity about connected systems, and an AI agent named Arnold Layne." />
+    <meta property="og:url" content={profileUrl} />
+    {portrait && <meta property="og:image" content={new URL(portrait, Astro.site).href} />}
+    <meta name="twitter:card" content={portrait ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:site" content="@vijoy" />
+    <title>About — Vijoy Pandey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -55,9 +78,19 @@ const profileData = {
 <h1>I lost a coin toss in 1984.</h1>
             <p class="personal-lede">It took me four decades to get even.</p>
             <div class="personal-opening-story">
-              <p>I grew up in Calcutta (now, Kolkata), building electronic circuits before I had ever touched a computer - in fifth grade, I was already curious about what a few components could be persuaded to do. By middle-school, when global markets opened up again for India, my school acquired a handful of BBC Micros: 64 kilobytes of memory, BASIC, and what felt like an unreasonable amount of possibility.</p>
+              <p>I grew up in Calcutta (now Kolkata), building electronic circuits before I had ever touched a computer — in fifth grade, I was already curious about what a few components could be persuaded to do. By middle school, when global markets opened up again for India, my school acquired a handful of BBC Micros: 64 kilobytes of memory, BASIC, and what felt like an unreasonable amount of possibility.</p>
               <p>My friend Ananth Chandrasekharan and I built an expert-system chatbot on one of them. He was a Beatles fan and wanted to call it Billy Shears. I preferred Pink Floyd. We flipped a coin; I lost. Four decades later, I named my own AI agent Arnold Layne, after Pink Floyd's first single. The naming dispute is finally settled, although Ananth may disagree.</p>
             </div>
+            <aside class="personal-facts" aria-label="Path so far">
+              {portrait && <img class="personal-portrait" src={portrait} alt="Vijoy Pandey" width="480" height="600" decoding="async" />}
+              <ol>
+                <li><span>Grew up</span>Calcutta</li>
+                <li><span>B.Tech</span>IIT Kharagpur</li>
+                <li><span>Ph.D.</span>Computer Science, UC Davis</li>
+                <li><span>Built at</span>Google · IBM · startups · Cisco</li>
+                <li><span>Patents</span>80+</li>
+              </ol>
+            </aside>
           </div>
         </header>
 
@@ -65,20 +98,32 @@ const profileData = {
           <section class="personal-chapter" aria-labelledby="systems-heading">
             <h2 id="systems-heading">The question kept growing.</h2>
             <p>I kept wondering what happened when we connected more computers. That question took me into distributed systems and networking, including years at Google working on infrastructure that spread computation across clusters. It turns out that persuading a thousand machines to behave like one is a fascinating problem in its own right.</p>
-            <p>The machines at the edges of networks are changing. AI agents can reason and act, quantum processors depend on entanglement, robots have to sense and move, and thermodynamic and oscillator systems use physical dynamics to compute. Each raises a different research problem, yet I keep returning to the same question: how do we make these capabilities work across many machines? I think of that longer-term ambition as <em>Civilization-Scale Computing</em>. There is plenty we still have to figure out.</p>
-            <p>At Outshift by Cisco, I work with researchers, engineers, product teams and open-source communities on parts of this problem. AGNTCY is helping agents find and communicate with one another; the Internet of Cognition explores what they need to share to reason together. Our quantum networking work asks how processors and sensors can establish and use entanglement over distance. I like the point in a project when an idea meets a real system, because the system is usually quick to tell you what you missed.</p>
+            <p>The machines at the edges of networks are changing. AI agents can reason and act, quantum processors depend on entanglement, robots have to sense and move, and thermodynamic and oscillator systems use physical dynamics to compute. Each raises a different research problem, yet I keep returning to the same question: how do we make these capabilities work across many machines? I think of that longer-term ambition as <a href="/"><em>Civilization-Scale Computing</em></a>. There is plenty we still have to figure out.</p>
+            <p>At Outshift by Cisco, I work with researchers, engineers, product teams and open-source communities on parts of this problem. <a href="/artifacts/linux-foundation-agntcy-donation/">AGNTCY</a> is helping agents find and communicate with one another; the <a href="/artifacts/scaling-out-superintelligence-ioc-whitepaper/">Internet of Cognition</a> explores what they need to share to reason together. Our <a href="/quantum-computing/">quantum networking work</a> asks how processors and sensors can establish and use entanglement over distance. I like the point in a project when an idea meets a real system, because the system is usually quick to tell you what you missed.</p>
           </section>
         </div>
 
-        <figure class="personal-plate">
-          <img src={artwork} alt="A lone person faces five translucent figures linked by threads of light" width="1232" height="928" loading="lazy" decoding="async" />
-        </figure>
+        {photos.length > 0 ? (
+          <section class="personal-photos" aria-label="Photographs by Vijoy">
+            {photos.map((p) => (
+              <figure>
+                <img src={p.src} alt={p.place} loading="lazy" decoding="async" />
+                <figcaption>{p.place}{p.year && <span> · {p.year}</span>}</figcaption>
+              </figure>
+            ))}
+          </section>
+        ) : (
+          <figure class="personal-plate">
+            <img src={artwork} alt="A lone person faces five translucent figures linked by threads of light" width="1232" height="928" loading="lazy" decoding="async" />
+          </figure>
+        )}
 
         <div class="personal-prose">
           <section class="personal-chapter" aria-labelledby="arnold-heading">
             <h2 id="arnold-heading">A few decades later.</h2>
-              <p>Arnold is my personal OpenClaw experiment, and in some ways Billy Shears's spiritual successor. We talk on Discord, Telegram, and Slack. We also email each other. Please don't judge.</p>
+              <p><a href="https://github.com/vijoypandey/arnoldlayne">Arnold</a> is my personal experiment built on OpenClaw, an open-source framework for personal AI agents, and in some ways Billy Shears's spiritual successor. We talk on Discord, Telegram, and Slack. We also email each other. Please don't judge.</p>
               <p>In 1984, getting a rule-based chatbot to respond convincingly on a BBC Micro felt like magic. Today, models can write software, work through unfamiliar problems and carry on conversations that would have seemed absurdly ambitious back then. We used to write the rules ourselves; now we train systems at a scale that would have been unimaginable on that machine.</p>
+              <blockquote class="personal-pullquote"><p>Several capable models can agree enthusiastically on the wrong answer.</p></blockquote>
               <p>My questions have changed along with the technology. I spent years figuring out how computers could share work and operate reliably as a system. Now the computers we connect can reason, remember and make decisions. How do we get them to understand one another well enough to do useful work together?</p>
               <p>An agent can write sophisticated code and still misunderstand what another agent is trying to do. Several capable models can agree enthusiastically on the wrong answer. I run into versions of these problems in my own experiments, which is probably why I keep experimenting.</p>
               <p>The part that still makes me smile is how familiar the feeling is.</p>
@@ -90,6 +135,7 @@ const profileData = {
             <p>Away from computers, I travel and photograph places, often following the histories visible in streets, landscapes and architecture. A family travel site, <a href="https://rowdyplanet.com/">Rowdy Planet</a>, grew out of those trips. I am slowly turning it toward <em>Atlas of Time</em>, a project about the history that survives in the places we walk through.</p>
             <p>My working life has taken me through Google, IBM, startups and Cisco. Along the way I earned a Ph.D. in Computer Science from UC Davis and filed more than 80 patents. The work behind those credentials interests me much more than the credentials themselves.</p>
             <p>I use this site, and <a href="https://vijoypandey.substack.com/" target="_blank" rel="noopener noreferrer">Coherent Cognition</a>, to work through ideas in public: experiments, papers that change my mind, and questions I haven't found satisfactory answers to. I expect some of what I write here to change as I learn more.</p>
+            <p class="personal-signoff">Vijoy. <a href="mailto:vijoy.external@gmail.com">Write to me <span aria-hidden="true">↗</span></a></p>
           </div>
         </div>
       </article>
