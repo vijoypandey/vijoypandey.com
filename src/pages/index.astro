@@ -293,17 +293,31 @@ body{font-weight:300}
 .history-bridge{width:min(100%,850px);max-width:850px;margin-inline:auto;text-align:left}
 .history-bridge p{margin:0}
 .history-bridge p+p{margin-top:1em}
+
+/* Dec 2026 refinements: readable labels (11px floor) and a tighter section rhythm. */
+.art-id,.art-note,.gallery-status,.image-placeholder span,.frontiers small,.chapter-reading .reading-label,.visual-top,.visual-bottom,.steps a{font-size:11px}
+@media(max-width:800px){.steps a{font-size:11px;letter-spacing:.04em}.steps .step-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+#ambition .preface-signature{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.preface-about{font-family:var(--text);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#655f56;border-bottom:1px solid #817d756b;padding-bottom:3px}
+.preface-about:hover{color:#292824}
+.chapter-scene{height:auto!important;min-height:0}
+.chapter-pin{position:relative;min-height:0;padding-block:clamp(64px,8vh,104px)}
+.problems-static{padding-block:clamp(56px,7vh,88px) clamp(64px,8vh,104px)}
+.convergence,.activity-lab,.inquiry{min-height:0;padding-block:clamp(64px,8vh,104px)}
+#ambition{min-height:100svh}
+main section[id]{scroll-margin-top:69px}
+@media(max-width:800px){#ambition>.next{display:none}}
 </style>
 </head>
 <body>
 <canvas id="fabric" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a><header><a href="/" class="brand" aria-label="Vijoy home">Vijoy<span class="brand-dot" aria-hidden="true"></span></a><nav class="nav production-nav" aria-label="Main navigation"><details><summary>Thesis</summary><div class="production-menu"><a href="/">Overview</a><a href="/emergent-superintelligence/">Collective Intelligence</a><a href="/quantum-computing/">Quantum Computing</a><a href="/physics-based-computing/">Physics-Based Computing</a><a href="/physical-ai/">Physical AI</a></div></details><details><summary>About</summary><div class="production-menu"><a href="/about/personal/">Personal</a><a href="/about/work/">Work</a><a href="mailto:vijoy.external@gmail.com">Contact</a></div></details></nav></header>
-<nav class="steps" aria-label="Explore sections"><a href="#ambition" class="on">01 Ambition</a><a href="#problems">02 Problems</a><a href="#intelligence">03 Think</a><a href="#physics">04 Physics</a><a href="#world">05 World</a><a href="#convergence">06 Together</a><a href="#activity">07 Activity</a><a href="#frontiers">08 Frontiers</a></nav>
+<nav class="steps" aria-label="Explore sections"><a href="#ambition" class="on">01 <span class="step-name">Ambition</span></a><a href="#problems">02 <span class="step-name">Problems</span></a><a href="#intelligence">03 <span class="step-name">Think</span></a><a href="#physics">04 <span class="step-name">Physics</span></a><a href="#world">05 <span class="step-name">World</span></a><a href="#convergence">06 <span class="step-name">Together</span></a><a href="#activity">07 <span class="step-name">Activity</span></a><a href="#frontiers">08 <span class="step-name">Frontiers</span></a></nav>
 <main id="main">
 <section class="scene" id="ambition" data-mode="0"><div class="copy reveal seen"><p class="eyebrow">Civilization-Scale Computing</p><h1>What will it take to solve <em>the harder problems?</em></h1><p class="sub">From discovering medicines and materials to understanding the universe and modeling complex systems.</p><p class="aside">Beyond the Bit / What comes after the individual?</p><div class="personal-grounding">
       <p>These are questions I have been drawn to throughout my career as a technologist. My thinking has been shaped by many colleagues and friends, and I am fortunate to work with some extraordinary and visionary individuals who help explore and expand these ideas and bring some of them to life.</p>
       <p>Much of what follows draws on their contributions, the work of the wider technology community, and my own thinking about where computing is headed.</p>
-    <p class="preface-signature">Vijoy.</p></div></div><p class="next">Scroll to explore ↓</p></section>
+    <p class="preface-signature">Vijoy. <a class="preface-about" href="/about/personal/">More about me <span class="link-arrow" aria-hidden="true"></span></a></p></div></div><p class="next">Scroll to explore ↓</p></section>
 <section class="problems problems-static" id="problems" data-mode="1" aria-labelledby="problems-title">
   <div class="problems-content">
     <p class="eyebrow">The problems</p>
