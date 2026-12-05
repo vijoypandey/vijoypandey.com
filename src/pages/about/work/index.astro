@@ -8,6 +8,22 @@ import '../../../styles/work-essay.css';
 import '../../../styles/pillar-v4.css';
 import '../../../styles/about-v4.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = new URL(base + '/about/work/', Astro.site).href;
+const homeUrl = new URL(base + '/', Astro.site).href;
+const HBR_TEAMS = 'https://hbr.org/sponsored/2026/11/why-ai-powered-tiny-teams-need-a-new-operating-model';
+const HBR_HORIZONS = 'https://hbr.org/sponsored/2026/06/the-time-horizon-growth-model-is-dead-heres-what-should-replace-it';
+const pageData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: pageUrl,
+  name: 'How I Build — Vijoy Pandey',
+  about: { '@id': `${homeUrl}#person` },
+  author: { '@type': 'Person', '@id': `${homeUrl}#person`, name: 'Vijoy Pandey', url: homeUrl },
+  subjectOf: [
+    { '@type': 'Article', headline: 'Why AI-Powered Tiny Teams Need a New Operating Model', url: HBR_TEAMS, datePublished: '2026-11-10', author: { '@id': `${homeUrl}#person` } },
+    { '@type': 'Article', headline: "The Time Horizon Growth Model Is Dead. Here's What Should Replace It.", url: HBR_HORIZONS, datePublished: '2026-06-24', author: { '@id': `${homeUrl}#person` } },
+  ],
+};
 const works = (await getCollection('artifacts', ({data}) => data.draft !== true && data.frontiers.includes('build')))
  .sort((a,b)=>(b.data.date?.getTime()??0)-(a.data.date?.getTime()??0)||a.data.title.localeCompare(b.data.title));
 ---
@@ -16,8 +32,15 @@ const works = (await getCollection('artifacts', ({data}) => data.draft !== true 
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="theme-color" content="#eee9de"/>
-<meta name="description" content="How I build: market making, momentum, AI-native organizations, leadership and outcome velocity."/>
-<title>How I Build  -  Vijoy Pandey</title>
+<meta name="description" content="How I build: market making, outcome velocity, and an operating model for AI-powered tiny teams."/>
+<title>How I Build — Vijoy Pandey</title>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="How I Build — Vijoy Pandey"/>
+<meta property="og:description" content="Market making, outcome velocity, and an operating model for AI-powered tiny teams."/>
+<meta property="og:url" content={pageUrl}/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:site" content="@vijoy"/>
+<script type="application/ld+json" set:html={JSON.stringify(pageData)}/>
 <link rel="canonical" href={new URL(base+'/about/work/',Astro.site).href}/>
 <link rel="icon" type="image/svg+xml" href={base+'/favicon.svg'}/>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,17 +57,18 @@ const works = (await getCollection('artifacts', ({data}) => data.draft !== true 
 <p class="personal-lede">Inventing the future is hard. Getting people from where they are today to that future takes just as much imagination and conviction.</p>
 <div class="personal-opening-story">
 <p>I have spent much of my career building technologies before there was an established market for them. That means working on the technology while figuring out who might use it, what problems it could solve, and what needs to change before it becomes practical. Sometimes the technology is the easier part.</p>
-<p>The people who eventually adopt what we build have existing systems, investments, and ways of working. They cannot simply jump to the future we have imagined. We need to create a path that delivers value at every step, with the same imagination and conviction that went into the original idea. I think of this as <em>outcome velocity</em> - how quickly the people using our work can realize its value.</p>
+<p>The people who eventually adopt what we build have existing systems, investments, and ways of working. They cannot simply jump to the future we have imagined. We need to create a path that delivers value at every step, with the same imagination and conviction that went into the original idea. I think of this as <em>outcome velocity</em> — how quickly the people using our work can realize its value.</p>
 </div></div></header>
 <div class="personal-prose">
 <section class="personal-chapter" aria-labelledby="markets">
-<p class="eyebrow">01  -  The ambition</p>
+<p class="eyebrow">01 — The ambition</p>
 <h2 id="markets">Building a market.</h2>
 <p><strong>Market Serving</strong> starts with a market that customers already understand. They know the problem, can compare competing products and have expectations about what a good solution should do. The work is to serve them better.</p>
 <p><strong>Market Making</strong> begins earlier, when the technology is taking shape and customers may not yet recognize the new possibilities. You have to develop a product while helping people understand the category, find the first applications and build the surrounding community of adopters and partners.</p>
 <p>Both are necessary, and the evidence looks different. In a mature market, adoption and competitive performance tell you a lot. In a market you are making, outside-in validation matters: are developers building on the technology, are credible partners investing effort, are customers willing to experiment, and is a repeatable use case emerging?</p>
-<p>At Outshift by Cisco, our incubation model separates Market Making from Market Scaling. We look for evidence that a new market is forming before asking the team to scale adoption, and we expect the work to graduate when it is ready. Incubation should change the odds of success, rather than become a permanent home for a project.</p>
+<p>At Outshift by Cisco, our incubation model separates Market Making from <strong>Market Scaling</strong>, the stage where a repeatable use case exists and the job becomes growing adoption. We look for evidence that a new market is forming before asking the team to scale, and we expect the work to graduate when it is ready. Incubation should change the odds of success, rather than become a permanent home for a project.</p>
 <p>A market-making vision may be well ahead of what customers can adopt. That is our problem to solve, not theirs.</p>
+<p>I argued in <a href={HBR_HORIZONS}>Harvard Business Review</a> that innovation bets should be sorted by the risk they carry (technology, market or platformization) rather than by how far out they pay off, with governance to match.</p>
 </section>
 </div>
 <figure class="personal-plate">
@@ -52,43 +76,35 @@ const works = (await getCollection('artifacts', ({data}) => data.draft !== true 
 </figure>
 <div class="personal-prose">
 <section class="personal-chapter" aria-labelledby="momentum">
-<p class="eyebrow">02  -  The journey</p>
+<p class="eyebrow">02 — The journey</p>
 <h2 id="momentum">Momentum is everything.</h2>
-<p>I like ambitious visions. I also believe in <em>impactful incremental steps</em>, each one helping customers move from the market they know toward the market we are trying to make. The destination can be radically different without requiring everyone to jump there at once.</p>
-<p>Each step must earn its place. A developer should be able to try something useful, a customer should solve a real problem, and what we learn should make the next step easier. Momentum comes from those gains accumulating, including the mistakes we discover early enough to correct.</p>
+<p>I like ambitious visions. I also believe in incremental steps, each one helping customers move from the market they know toward the market we are trying to make. The destination can be radically different without requiring everyone to jump there at once.</p>
+<p>Each step must earn its place. A developer should be able to try something useful, a customer should solve a real problem, and what we learn should make the next step easier. Momentum comes from those gains accumulating, including the mistakes we catch early enough to correct.</p>
 <p>I have seen teams pour energy into an elegant architecture, then treat documentation, interoperability and integration as somebody else's responsibility. The developer using the interface, or the customer deploying the first capability, is doing some of the hardest work. We should be right there with them.</p>
 <p>AI can now generate code, prototypes, designs and documents much faster and at far lower marginal cost. Building reliable products still takes engineering and judgment, but the balance of effort is shifting. We should spend more of it helping people integrate what we build, learn to use it and get results.</p>
-<p>I care about <strong>output velocity</strong>, because slow production makes learning expensive. I care more about <strong>outcome velocity</strong>, because our customers' results tell us whether the work is going anywhere. Momentum comes when each adopted improvement makes the next one easier.</p>
+<p>I care about <strong>output velocity</strong>, because slow production makes learning expensive. I care more about <strong>outcome velocity</strong>, because our customers' results tell us whether the work is going anywhere.</p>
 </section>
 </div>
 <div class="personal-prose">
 <section class="personal-chapter" aria-labelledby="ainative">
-<p class="eyebrow">03  -  The organization</p>
+<p class="eyebrow">03 — The organization</p>
 <h2 id="ainative">An AI-native organization.</h2>
 <p>AI agents are changing what a small team can deliver. A few people can now take on work that once needed a much larger group. I like that change, but I have also seen what happens when teams accelerate independently: duplicated work, incompatible architectures and disagreements about decisions everyone thought were settled. Ten faster teams can create a surprisingly slow organization.</p>
 <p>We are developing an <strong>AI-Native Operating Model</strong> around three things that have to evolve together.</p>
 <p><strong>T3s (Tiny Teams with Tokens)</strong> give small human teams an agent fleet and accountability for outcomes. We measure what the team delivers, not how many tokens it consumes.</p>
-<p><strong>TOME (The Organizational Memory Engine)</strong> holds the context those teams need: decisions, evidence, intent and authority. A proposal can circulate through a hundred chats and still be a proposal. The engine has to know what was actually decided and who has the authority to change it.</p>
-<p><strong>Coordination Leaders</strong> work across shared <em>Objectives</em> and <em>Areas</em>, resolving trade-offs, surfacing dependencies and keeping teams aligned on architecture and outcomes. They have to exercise judgment across boundaries without turning into another chain of task approvals.</p>
+<p><strong>TOME (Total Organizational Memory Engine)</strong> holds the context those teams need: decisions, evidence, intent and authority. A proposal can circulate through a hundred chats and still be a proposal. The engine has to know what was actually decided and who has the authority to change it.</p>
+<p><strong>Coordination Leads</strong> work across shared <em>Objectives</em> and <em>Areas</em>, resolving trade-offs, surfacing dependencies and keeping teams aligned on architecture and outcomes. They have to exercise judgment across boundaries without turning into another chain of task approvals.</p>
 <p>A productive team needs context it can trust and someone accountable for coordination when priorities collide. Any one of these three components on its own leaves the problem unsolved.</p>
-<p>I have written about parts of this in <a href="https://vijoypandey.substack.com/p/your-teams-are-shrinking-the-coordination">Your Teams Are Shrinking. The Coordination Surface Is Exploding</a> and <a href="https://vijoypandey.substack.com/p/your-collaboration-stack-is-not-your">Your Collaboration Stack Is Not Your Organizational Knowledge</a>.</p>
+<p>As agents take on more execution, leaders spend more of their time deciding what work is worth doing, reconciling competing priorities and checking whether the result delivered what people needed. I look for <strong>judgment</strong> when the evidence is incomplete, <strong>influence</strong> when an outcome depends on people outside a reporting line, and <strong>accountability</strong> after the work has been delegated. An agent can execute a task; it cannot take responsibility for the business judgment behind it.</p>
+<p>I laid out the model in <a href={HBR_TEAMS}>Why AI-Powered Tiny Teams Need a New Operating Model</a> (Harvard Business Review), and in more depth on Substack: <a href="https://vijoypandey.substack.com/p/your-teams-are-shrinking-the-coordination">Your Teams Are Shrinking. The Coordination Surface Is Exploding</a> and <a href="https://vijoypandey.substack.com/p/your-collaboration-stack-is-not-your">Your Collaboration Stack Is Not Your Organizational Knowledge</a>.</p>
 </section>
 </div>
 <figure class="personal-plate">
 <img src={base+'/images/about/work-shared-journey.png'} alt="Travelers crossing a dark ridge above a distant city, beneath a large moon and planet" width="1456" height="816" loading="lazy" decoding="async"/>
 </figure>
 <div class="personal-prose">
-<section class="personal-chapter" aria-labelledby="leadership">
-<p class="eyebrow">04  -  The responsibility</p>
-<h2 id="leadership">From managing execution to managing outcomes.</h2>
-<p>As agents take on more execution, leaders will spend more time deciding what work is worth doing, reconciling competing priorities and checking whether the result delivered what people needed. Those decisions were always part of leadership. AI makes them harder to delegate away.</p>
-<p>I look for three qualities in leaders: <strong>judgment</strong> when the evidence is incomplete, <strong>influence</strong> when an outcome depends on people outside their reporting line, and <strong>accountability</strong> after the work has been delegated. An agent can execute a task; it cannot take responsibility for the business judgment behind it.</p>
-<p>I want teams to have room to make decisions, with enough shared intent and clearly defined authority to move without waiting for permission at every step. That takes active coordination and trust.</p>
-</section>
-</div>
-<div class="personal-prose">
 <section class="personal-chapter" aria-labelledby="real">
-<p class="eyebrow">05  -  The practice</p>
+<p class="eyebrow">04 — The practice</p>
 <h2 id="real">Make it real.</h2>
 <p>Four principles have stayed with me: <strong>feed your curiosity, act with urgency, embrace challenges, and make it real.</strong> Curiosity gives us more possibilities to pursue. Urgency forces us to test them. Difficult problems make us rethink our methods. And working systems have an irritating habit of exposing assumptions that sounded wonderful in a meeting.</p>
 <p>I enjoy building prototypes and shipping products. I enjoy it even more when someone outside the team picks up the work and makes something useful with it. That can take months of collaboration after a launch.</p>
@@ -99,7 +115,7 @@ const works = (await getCollection('artifacts', ({data}) => data.draft !== true 
 <section class="activity" aria-labelledby="selected-work">
 <div class="activity-intro"><p class="eyebrow">The reading room</p><h2 id="selected-work">Writing &amp; <em>conversations.</em></h2><p>Writing and conversations about incubation, operating models and building technology that people can adopt.</p></div>
 <div class="activity-list">
-{works.map(entry=><article class="activity-row"><a href={base+'/artifacts/'+entry.id+'/'}><span class="eyebrow">{entry.data.type}{entry.data.date ? ' · '+entry.data.date.toLocaleDateString('en-US',{year:'numeric',month:'short',timeZone:'UTC'}):''}</span><h3>{entry.data.title}</h3><p>{entry.data.description}</p><span>Read more →</span></a></article>)}
+{works.map(entry=><article class="activity-row"><a href={base+'/artifacts/'+entry.id+'/'}><span class="eyebrow">{entry.data.type}{entry.data.sponsored ? ' · Sponsored' : ''}{entry.data.date ? ' · '+entry.data.date.toLocaleDateString('en-US',{year:'numeric',month:'short',timeZone:'UTC'}):''}</span><h3>{entry.data.title}</h3><p>{entry.data.description}</p><span>Read more →</span></a></article>)}
 {works.length===0 && <p>Further writing and conversations will appear here as they are added.</p>}
 </div>
 </section>

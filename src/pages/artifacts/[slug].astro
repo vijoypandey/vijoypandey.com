@@ -30,7 +30,7 @@ const tagDestinations = {
     <EnchantedV2Header />
     <main id="main">
       <header class="frontier-opening artifact-detail">
-        <p class="frontier-kicker">{entry.data.type} {entry.data.date && <span>— {entry.data.date.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric', timeZone:'UTC' })}</span>}</p>
+        <p class="frontier-kicker">{entry.data.type}{entry.data.sponsored && ' · sponsored'} {entry.data.date && <span>— {entry.data.date.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric', timeZone:'UTC' })}</span>}</p>
         <h1>{entry.data.title}</h1>
         <p class="frontier-lede">{entry.data.description}</p>
         {entry.data.url && <p class="artifact-source"><a class="text-link" href={entry.data.url} rel="noopener noreferrer" target="_blank">Read or listen at the original source <span aria-hidden="true">↗</span></a></p>}

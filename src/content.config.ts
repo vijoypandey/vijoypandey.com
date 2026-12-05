@@ -12,6 +12,7 @@ const artifacts = defineCollection({
     url: z.string().url().optional(),
     description: z.string(),
     draft: z.boolean().optional(),
+    sponsored: z.boolean().optional(),
   }).strict(),
 });
 export const collections = { artifacts };
