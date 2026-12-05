@@ -9,7 +9,7 @@ import '../../../styles/about-v4.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 import { existsSync } from 'node:fs';
 import photoList from '../../../data/about-photos.json';
-const artwork = base + '/images/about/arnold-council.png';
+const artwork = base + '/images/about/arnold-council.webp';
 // Drop files into public/images/about/ and they appear automatically on the next build.
 const portraitFile = 'images/about/portrait.jpg';
 const portrait = existsSync('public/' + portraitFile) ? base + '/' + portraitFile : null;
