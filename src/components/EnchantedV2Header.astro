@@ -16,8 +16,7 @@ const home = `${base}/`;
         {frontierWorlds.map((world) => <a href={`${base}${frontierPath(world.slug)}`}>{world.name}</a>)}
       </div>
     </details>
-    <details>
-      <summary>About <span aria-hidden="true">⌄</span></summary>
+    <details><summary>Coherent Cognition <span aria-hidden="true" class="cc-legacy-chevron">⌄</span></summary><div class="nav-menu cc-menu"><a href="https://coherentcognition.ai/">Essays</a><a href="https://coherentcognition.ai/podcast">Podcast</a></div></details><details><summary>About <span aria-hidden="true">⌄</span></summary>
       <div class="nav-menu nav-menu--right">
         <a href={`${base}/about/personal/`}>Personal</a>
         <a href={`${base}/about/work/`}>Work</a>
@@ -33,7 +32,7 @@ const home = `${base}/`;
       <a href={`${base}/physics-based-computing/`}>Physics-Based Computing</a>
       <a href={`${base}/physical-ai/`}>Physical AI</a>
     </div></details>
-    <details><summary>About</summary><div class="nav-menu">
+    <details><summary>Coherent Cognition <span aria-hidden="true" class="cc-legacy-chevron">⌄</span></summary><div class="nav-menu cc-menu"><a href="https://coherentcognition.ai/">Essays</a><a href="https://coherentcognition.ai/podcast">Podcast</a></div></details><details><summary>About</summary><div class="nav-menu">
       <a href={`${base}/about/personal/`}>Personal</a>
       <a href={`${base}/about/work/`}>Work</a>
       <a href="mailto:vijoy.external@gmail.com">Contact</a>
@@ -44,4 +43,8 @@ const home = `${base}/`;
 .enchanted-v2 .pillar-navigation{display:none}
 .pillar-v4 .site-header .legacy-navigation{display:none}
 .pillar-v4 .site-header .pillar-navigation{display:flex}
+.pillar-v4 .site-header .site-nav.pillar-navigation{gap:40px}
+.pillar-navigation .cc-legacy-chevron{display:none}
+@media(max-width:800px){.pillar-v4 .site-header .site-nav.pillar-navigation{gap:18px}}
+@media(max-width:480px){.pillar-v4 .site-header .site-nav.pillar-navigation,.enchanted-v2 .site-header .legacy-navigation{gap:12px;font-size:9px;letter-spacing:.04em}.site-nav summary{white-space:nowrap}.pillar-v4 .pillar-navigation .cc-menu{right:-24px}}
 </style>
